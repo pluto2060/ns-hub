@@ -2,10 +2,10 @@
 
 [![PyPI Downloads](https://img.shields.io/pypi/dm/claude-ns-hub?label=downloads%2Fmonth&color=orange)](https://pypi.org/project/claude-ns-hub/)
 [![PyPI Version](https://img.shields.io/pypi/v/claude-ns-hub?color=blue)](https://pypi.org/project/claude-ns-hub/)
-[![GitHub Stars](https://img.shields.io/github/stars/pluto2060/claude-ns-hub?style=flat&color=yellow)](https://github.com/pluto2060/ns-hub)
+[![GitHub Stars](https://img.shields.io/github/stars/pluto2060/ns-hub?style=flat&color=yellow)](https://github.com/pluto2060/ns-hub)
 [![Python](https://img.shields.io/pypi/pyversions/claude-ns-hub)](https://pypi.org/project/claude-ns-hub/)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![Docs](https://img.shields.io/badge/docs-github.com%2Fpluto2060%2Fclaude--ns--hub-blue)](https://github.com/pluto2060/ns-hub#quick-start)
+[![Docs](https://img.shields.io/badge/docs-github.com%2Fpluto2060%2Fns--hub-blue)](https://github.com/pluto2060/ns-hub#quick-start)
 
 **Drop a task. Walk away. Come back to results.**
 
