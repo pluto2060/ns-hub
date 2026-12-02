@@ -1,0 +1,25 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.27.2
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  # M1694 P2: non-blocking for now — server.py has 277 pre-existing lint issues
+  # (mostly harmless: f-string-missing-placeholders, one-line if/semicolons).
+  # Cleaning all of them is a separate, large, unrelated diff — exit-zero surfaces
+  # new issues in the pre-commit diff output without blocking commits on old debt.
+  # Flip to blocking once the existing backlog is worked down.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.15
+    hooks:
+      - id: ruff
+        args: [--exit-zero]
