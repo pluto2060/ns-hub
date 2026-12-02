@@ -3201,6 +3201,8 @@ def _ns_primary_init():
         pass
 
 _ns_primary_init()
+# Fresh install: milestones_store did not exist at the first call, so add its extra columns now.
+_init_events_db()
 
 
 def _archive_done_milestones():
@@ -3711,6 +3713,14 @@ def _record_stone_events(proj_id: str, milestones: list, prev_milestones: list |
             pass
     except Exception:
         pass
+
+
+def _sync_after_save(proj_id: str):
+    """Follow-up for a project already written by _db_save_project. It does not write the project
+    again: a late write of an older copy could bring back a stone deleted in the meantime."""
+    _parse_cache.pop(str(PROJECTS_DIR / proj_id / "north-star.md"), None)
+    current = _db_load_project(proj_id) or {}
+    _turso_sync_project(proj_id, current.get("milestones", []))
 
 
 def _save_project(proj_id: str, data: dict):
@@ -9370,8 +9380,7 @@ async def create_milestone(proj_id: str, request: Request, background_tasks: Bac
     # Write to SQLite synchronously (primary store) — no MD dependency
     _db_save_project(proj_id, proj)
     # Background: Turso cloud sync
-    import copy as _c278c
-    background_tasks.add_task(_save_project, proj_id, _c278c.deepcopy(proj))
+    background_tasks.add_task(_sync_after_save, proj_id)
     # M267: user-originated event — new stone added via UI.
     _ns_push("stone_created", proj_id=proj_id, mid=new_id,
              text=(new_ms.get("text") or "")[:140])
@@ -10963,8 +10972,7 @@ async def delete_milestone(proj_id: str, mid: str, background_tasks: BackgroundT
     # M318: write SQLite + invalidate cache synchronously before response
     _db_save_project(proj_id, proj)
     _parse_cache.pop(str(PROJECTS_DIR / proj_id / "north-star.md"), None)
-    import copy as _c278d
-    background_tasks.add_task(_save_project, proj_id, _c278d.deepcopy(proj))
+    background_tasks.add_task(_sync_after_save, proj_id)
     # M1219: remove deleted stone from blink_state so stale blink doesn't persist
     if removed > 0 and deleted_stone:
         try:
