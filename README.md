@@ -13,7 +13,7 @@
 
 > I built this because I kept babysitting Claude Code sessions — checking every 10 minutes whether they'd finished. NS Hub fixes that: drop a Stone, go make coffee, get a push notification when Claude's done. I've been using it daily for 6 months.
 
-![NS Hub demo — Stone queue to autonomous execution](https://raw.githubusercontent.com/pluto2060/claude-ns-hub/master/assets/ns-hub-banner-v9.png)
+![NS Hub demo — Stone queue to autonomous execution](https://raw.githubusercontent.com/pluto2060/ns-hub/main/assets/ns-hub-banner-v9.png)
 
 ---
 
