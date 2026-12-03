@@ -17,4 +17,4 @@ PyPI:   https://pypi.org/project/claude-ns-hub/
 
 __version__ = "0.3.11"
 __author__ = "pluto2060"
-__license__ = "MIT"
+__license__ = "AGPL-3.0-or-later"
