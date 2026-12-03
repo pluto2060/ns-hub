@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (C) 2026 pluto2060 (user@example.com)
+# Copyright (C) 2026 pluto2060
 """
 Hub server — unified portal aggregating Entity Corpus and North Star.
 North Star is a first-class built-in page (multi-project manager), not an iframe.

@@ -395,4 +395,4 @@ This project is licensed under the **GNU Affero General Public License v3.0** (A
 
 If you run a modified version of this software as a network service, you must make the complete corresponding source code available to users of that service. See [LICENSE](LICENSE) for full terms.
 
-Personal use, self-hosting, and community contributions are always free. © 2026 pluto2060 — user@example.com
+Personal use, self-hosting, and community contributions are always free. © 2026 pluto2060
